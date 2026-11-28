@@ -10,18 +10,16 @@ At Hogwarts, the closest thing to data analytics is Arithmancy and Ancient Runes
 
 From the first wand at Ollivanders to the final duel, I explored:
 
-- The Elder Wand chain
 - Cores by house
 - Woods by house
-- Blood status and cores
-- Rarest wands
-- Wand twins
+- Blood status by cores
 - Longest and shortest wands
 - Wands and survival
+- The Elder Wand chain
   
 ## Data
 
-I pulled character data from the PotterDB API in Python and kept only characters who appear in the books and have a known wand. That left X characters out of Y total.
+I pulled character data from the PotterDB API in Python. Of the 466 characters with a known wand, I kept the 253 who are canon.
 
 For each character, I used:
 
@@ -31,7 +29,7 @@ For each character, I used:
 - **Birth date**
 - **Died / survived**
 
-Some characters had more than one wand, so I kept each character's main wand, the one they used most in the books. For Neville, that's his own wand, not his father's.
+Some characters had more than one wand, so I gave each wand its own row and dropped any they didn't really own, like stolen, temporary, or former wands.
 
 ### Turning Wand Lore into Data
 
@@ -43,12 +41,16 @@ PotterDB stores each wand as one line of text, like `11", Holly, phoenix feather
 
 ## Methods
 
+- **Canon filter:** I checked each character's Harry Potter Wiki page and kept anyone from the books, films, *Fantastic Beasts*, *Cursed Child*, or Rowling's Wizarding World writing.
+- **Comparisons:** I compared cores by house, blood status, and survival using both counts and shares, since the groups are very different sizes. "Died" means PotterDB lists a death.
+- **Elder Wand:** I took the order of masters from the wiki and assigned each one an era based on their birth date.
+
+Full code is in `Wands.qmd`. Built with `requests`, `pandas`, and `plotnine`.
+
 ## Results
-
-
 ### Cores by House
 
-Gryffindor (brave, daring, chivalrous): An even split between unicorn hair and dragon heartstring, plus phoenix feather and the only thestral hair wand. This suggests a house whose bravery balances doing the right thing with the power to act boldly, since unicorn hair is the hardest core to turn dark and dragon heartstring is the most powerful.
+Gryffindor (brave, daring, chivalrous): An even split between unicorn hair and dragon heartstring, plus phoenix feather and the only thestral hair wand, the Elder Wand. This suggests a house whose bravery balances doing the right thing with the power to act boldly, since unicorn hair is the hardest core to turn dark and dragon heartstring is the most powerful.
 
 Hufflepuff (loyal, patient, hardworking): One unicorn hair and one phoenix feather wand, with no dragon heartstring. This suggests a house whose magic comes from steadiness and earned trust rather than raw power, since both cores reward an owner who's consistent and patient.
 
@@ -56,7 +58,7 @@ Ravenclaw (wise, witty, curious): An even split between dragon heartstring and u
 
 Slytherin (ambitious, cunning, resourceful): The only house led by dragon heartstring, with a mix of four different cores, including the only basilisk horn wand, a fitting core for the house of the serpent. This suggests a house that sees power as a tool, choosing the strongest core and accepting its temper to get ahead, while staying resourceful enough to use whatever works.
 
-The houses share more than the rivalries suggest, so the same few cores show up in all of them. With only 2 to 9 canon wands per house, these are patterns worth noting rather than firm conclusions.
+The houses share more than the rivalries suggest: the same few cores show up across every house. With only 2 to 9 canon wands per house, these are patterns worth noting rather than firm conclusions.
 
 <img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/60b742e4-f42f-4fe0-abc1-7abfb5cd727e" />
 
@@ -74,29 +76,36 @@ Blood status is one of the biggest dividing lines in Harry Potter, with pure-blo
 
 ### Longest and Shortest Wands
 
+Longest: Hagrid (16"), Dumbledore (15", the Elder Wand), and Ron (14").
 
-### The Rarest Wands
+Shortest: Peter Pettigrew (9¼"), Quirinus Quirrell (9"), and Gilderoy Lockhart (9").
 
+Ollivander says unusually short wands choose people whose character is lacking something, and the three shortest fit perfectly: a traitor, a servant of Voldemort, and a fraud. On the other end, he links longer wands to bigger personalities and more dramatic styles of magic. Hagrid's wand matches his size, Dumbledore's is the most powerful wand in existence, and Ron's 14-inch wand is a fitting match for a tall, big-hearted character who grows into his bravery over the series.
 
-### Wand Twins
-
-
-
-### The Elder Wand Chain
-
-The Elder Wand changed hands 13 times, from Antioch Peverell to Harry Potter, across every era from Ancient to Modern. Most of its masters won it by defeating, or even killing, the owner before them, since the wand's loyalty goes to whoever beats its current master. The chain ends with Harry, the only master who won it without trying to and chose not to keep using it.
-
-<img width="2400" height="800" alt="image" src="https://github.com/user-attachments/assets/dfb777f2-ae78-4d9d-9252-6f7ccf95d79b" />
-
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/288ef831-4409-41e8-9036-fb1681c04306" />
 
 ### Does Your Wand Predict Your Fate?
 
+Survived: Mostly dragon heartstring (about 45%), followed by unicorn hair and phoenix feather.
 
+Died: A more even mix of unicorn hair, phoenix feather, and dragon heartstring, plus the Elder Wand's thestral hair.
 
+Survivors leaned toward dragon heartstring, the most powerful core, and Hermione's vine and dragon heartstring wand is the perfect example of a fierce wand that made it through every battle. Unicorn hair, the most loyal core, showed up just as often among those who died as among those who survived. If wands match their owners, that makes sense: Death Eaters were just as loyal to Voldemort as the Order was to Dumbledore, so being loyal said nothing about which side you were on or whether you'd survive. Sirius, Fred, Snape, and Tonks never had their wands described, so some of the biggest losses are missing, but it's fitting that the most powerful core shows up most among those who lived.
 
+<img width="1600" height="1000" alt="image" src="https://github.com/user-attachments/assets/ed95c65d-8856-45c2-966d-c38cda0fad8f" />
 
-## Discussion
+### The Elder Wand Chain
 
-### So, Does the Wand Choose the Wizard?
+The Elder Wand changed hands 13 times, from Antioch Peverell to Harry Potter, across every era from Ancient to Modern. Most of its masters won it by defeating, or even killing, the owner before them, since the wand's loyalty goes to whoever beats its current master. The chain ends with Harry, the only master who chose to give up its power.
+
+<img width="2400" height="800" alt="image" src="https://github.com/user-attachments/assets/dfb777f2-ae78-4d9d-9252-6f7ccf95d79b" />
+
+## Prior Incantato: What the Wands Revealed
+
+The wizarding world is obsessed with sorting people. Houses, blood status, and sides of a war all put a label on you before you've done anything. Wands are the one thing that refuses to play along. Across every section, the patterns that should have shown up if those labels mattered mostly didn't: the same few cores appeared in every house, wood was almost completely unique to each person, blood status had little to do with what was inside a wand, and core didn't decide who survived the war. The only patterns that held up came from character, not category. Short wands went to the traitor, the coward, and the fraud, and the most powerful wand ever made answered to whoever earned it, not whoever was born to it.
+
+That's the same argument the books make. Dumbledore tells Harry that our choices show who we are far more than our abilities, and the Sorting Hat spends years warning that the house divisions will tear Hogwarts apart. The data backs them up. The groups the characters fought over didn't decide much about their wands. The person holding it did.
 
 ### Limitations
+
+Only canon characters with described wands are included, so most groups have fewer than 10 wands, and one character can shift a whole chart. Major characters like Sirius, Fred, and Snape never had their wands described, so they're missing entirely. Canon status also depends on how the Harry Potter Wiki tags each character, so any gaps there carry over. Finally, every wand was chosen by Rowling to fit its character, so these patterns reflect how she wrote wands, not how wands work.
