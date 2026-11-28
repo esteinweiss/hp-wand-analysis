@@ -12,7 +12,7 @@ From the first wand at Ollivanders to the final duel, I explored:
 
 - Cores by house
 - Woods by house
-- Blood status by cores
+- Cores by blood status
 - Longest and shortest wands
 - Wands and survival
 - The Elder Wand chain
@@ -45,7 +45,7 @@ PotterDB stores each wand as one line of text, like `11", Holly, phoenix feather
 - **Comparisons:** I compared cores by house, blood status, and survival using both counts and shares, since the groups are very different sizes. "Died" means PotterDB lists a death.
 - **Elder Wand:** I took the order of masters from the wiki and assigned each one an era based on their birth date.
 
-Full code is in `Wands.qmd`. Built with `requests`, `pandas`, and `plotnine`.
+Full code is in `Wands.ipynb` ([see the step-by-step walkthrough](https://esteinweiss.github.io/hp-wand-analysis/)). Built with `requests`, `pandas`, and `plotnine`.
 
 ## Results
 ### Cores by House
